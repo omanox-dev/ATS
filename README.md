@@ -1,105 +1,66 @@
-# ATSMASTER — AI-Powered Resume Analyzer (React Version)
+# ATSMASTER  You're Scanning My Code, Aren't You?
 
-A modern React application to analyze resumes against job descriptions and generate ATS-friendly improvements. Optimized for both desktop and smartphone usage.
+Hey. Yeah, you. The one reading this. Welcome to the repository. You're looking at **ATSMASTER**, a project built by **Omnox-dev** to help you sneak past those soulless Applicant Tracking Systems. 
 
-- **Author:** Omnox-dev
-- **Repository:** https://github.com/omnox-dev/ATS
-- **License:** Proprietary — All Rights Reserved (see `LICENSE`)
+🚀 **Live Demo:** Don't want to run it locally? Use it here: [https://atsmaster.vercel.app/](https://atsmaster.vercel.app/)
 
-## Features
-- **AI Analysis:** Deep matching using Gemini API.
-- **Improved Resumes:** Automatic rewriting based on gaps.
-- **PDF Export:** High-quality PDF rendering via headless browser.
-- **Mobile First:** Fully responsive UI built with Tailwind CSS.
-- **Secure Proxy:** Keep API keys server-side for security.
-
-## Usage
-
-### 1. Prerequisites
-- Node.js installed.
-- Gemini API Key.
-
-### 2. Setup
-1. Clone the repository.
-2. Install dependencies: `npm install`
-3. Copy `.env.example` to `.env` and set your `GEMINI_API_KEY`.
-
-### 3. Local Development
-Start the development server (Vite):
-```bash
-npm run dev
-```
-Start the backend proxy (required for PDF rendering and secure API calls):
-```bash
-node api/index.js
-```
-
-### 4. Build and Production
-Build the React frontend:
-```bash
-npm run build
-```
-Run the unified server (serves the React app and handles API calls):
-```bash
-npm start
-```
-Open `http://localhost:3000` in your browser.
-
-## Security
-- API keys are handled via a local Node.js proxy to prevent exposure in the browser. 
-- Environment variables are stored in `.env` (ignored by git).
- 
-## Environment & Admin
-
-- Copy `.env.example` to `.env` and set the required values:
-
-	- `GEMINI_API_KEY` — your Gemini API key
-	- `ADMIN_PASSWORD` — admin password for the settings panel (keep secret)
-	- `PORT` — optional, default `3000`
-
-	Example `.env`:
-	```env
-	GEMINI_API_KEY=your_gemini_api_key_here
-	ADMIN_PASSWORD=your_strong_admin_password
-	PORT=3000
-	```
-
-- The admin panel authenticates by POSTing the password to `/api/auth`. The server checks `process.env.ADMIN_PASSWORD`.
-
-## Admin Panel (changing the password)
-
-- To change the admin password, edit the `ADMIN_PASSWORD` value in your `.env` and restart the server.
-- For production, use a secrets manager instead of `.env` for better security.
-
-## Project Structure
-- `api/` — Express server and `config.json`
-- `src/` — React frontend source and components
-- `public/` — static assets
-- `dist/` — production build output
-
-## Run
-
-- Install dependencies:
-```bash
-npm install
-```
-- Start frontend (dev):
-```bash
-npm run dev
-```
-- Start server:
-```bash
-npm start
-```
-
-Open `http://localhost:3000`.
+Wait, don't look at that variable in `src/App.jsx` yet! Let's get through the basics first.
 
 ---
-Updated to document environment-based admin password and server auth.
 
-## Project Structure
-- `src/`: React frontend source code.
-- `server.js`: Node/Express backend proxy and PDF engine.
-- `dist/`: Compiled production build.
-- `legacy/`: Old standalone HTML files (optional).
+## What is this? (Why are you here?)
+This isn't just another resume analyzer. It's a React-powered beast that talks to Gemini (the AI, not the star sign) via a secure proxy. Why a proxy? Because exposing API keys in a client-side app is like leaving your front door open in a zombie apocalypse. I wouldn't do that to you.
+
+### Features (The Good Stuff)
+- **AI Analysis:** I use Gemini to tear your resume apart and put it back together.
+- **Improved Resumes:** It rewrites your resume. It's like having a professional editor who doesn't charge /hr.
+- **PDF Export:** High-quality PDFs because recruiters love PDFs.
+- **Mobile First:** Look at it on your phone during your morning commute. 
+- **Secure Proxy:** Your secrets are safe with me (and Express).
+
+---
+
+## Getting Started (The Ritual)
+
+I'm assuming you have **Node.js** installed. If not, what are you doing with your life? Go get it. You'll also need a **Gemini API Key**.
+
+### 1. Step into the circle
+\\\ash
+git clone https://github.com/omnox-dev/ATS.git
+cd ATS
+npm install
+\\\
+
+### 2. The Secret Sauce
+Copy \.env.example\ to \.env\. I can't do this for you. I'm just a file.
+Set your \GEMINI_API_KEY\ and a secret \ADMIN_PASSWORD\. 
+
+### 3. Wake the beast
+Start the frontend:
+\\\ash
+npm run dev
+\\\
+And don't forget the backend (it's lonely without it):
+\\\ash
+node api/index.js
+\\\
+
+---
+
+## Looking Under the Hood
+- **api/**  Where the Express server lives. It's the brains.
+- **src/**  The React frontend. It's the face.
+- **public/**  Static stuff. Icons, images, etc.
+- **submissions/**  I'm watching what you submit. (Just kidding... or am I?)
+
+## Security (Is anyone watching?)
+We use \.env\ files because we're professionals. The admin panel at \/admin\ requires a password. Don't guess it. You won't.
+
+---
+
+**Omnox-dev** built this. You're using it. Let's make it work. 
+
+Now go ahead, [start the analyzer](https://atsmaster.vercel.app/) and get that job. I'll be here, waiting in the code.
+
+[Manifesto](src/components/Manifesto.jsx) | [Support](src/components/Support.jsx) | [Privacy](src/components/PrivacyModal.jsx)
 
