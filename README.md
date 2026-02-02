@@ -25,7 +25,7 @@ This isn't just another resume analyzer. It's a React-powered beast that talks t
 I'm assuming you have **Node.js** installed. If not, what are you doing with your life? Go get it. You'll also need a **Gemini API Key**.
 
 ### 1. Step into the circle
-\\\ash
+\\\bash
 git clone https://github.com/omnox-dev/ATS.git
 cd ATS
 npm install
@@ -37,11 +37,11 @@ Set your \GEMINI_API_KEY\ and a secret \ADMIN_PASSWORD\.
 
 ### 3. Wake the beast
 Start the frontend:
-\\\ash
+\\\bash
 npm run dev
 \\\
 And don't forget the backend (it's lonely without it):
-\\\ash
+\\\bash
 node api/index.js
 \\\
 
