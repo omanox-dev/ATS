@@ -102,7 +102,7 @@ const Manifesto = () => {
             <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-[var(--text-muted)] mb-8 text-center text-[#10b981]">Infrastructure Stack</h4>
             <div className="flex flex-wrap justify-center gap-8 opacity-30">
                <div className="flex items-center gap-2 group hover:opacity-100 transition-opacity">
-                 <Sparkles className="w-5 h-5" /> <span className="text-xs font-bold font-mono">GEMINI-2.5</span>
+                 <Sparkles className="w-5 h-5" /> <span className="text-xs font-bold font-mono">FLASH LITE</span>
                </div>
                <div className="flex items-center gap-2 group hover:opacity-100 transition-opacity">
                  <Layers className="w-5 h-5" /> <span className="text-xs font-bold font-mono">REACT-19</span>
