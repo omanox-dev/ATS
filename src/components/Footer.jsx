@@ -29,11 +29,11 @@ const Footer = ({ onOpenPrivacy }) => {
               </div>
               <span className="font-display font-black text-lg tracking-tight text-[var(--text-main)] uppercase flex items-center gap-2">
                 ATS<span className="text-[#10b981]">MASTER</span> 
-                <span className="text-[10px] text-[var(--text-muted)] font-mono tracking-normal leading-none uppercase transition-colors duration-300">Student Edition</span>
+                <span className="text-[10px] text-[var(--text-muted)] font-mono tracking-normal leading-none uppercase transition-colors duration-300">Professional Edition</span>
               </span>
             </div>
             <p className="text-[var(--text-muted)] max-w-xs text-sm leading-relaxed font-sans font-medium transition-colors duration-300">
-              A peer-to-peer student resource focusing on resume structural integrity and cross-platform keyword mapping. Designed for local privacy.
+              A privacy-focused resource for resume structural integrity and cross-platform keyword mapping.
             </p>
           </div>
           <div>
@@ -42,7 +42,6 @@ const Footer = ({ onOpenPrivacy }) => {
               <li><Link to="/" className="hover:text-[#10b981] transition-colors">Home</Link></li>
               <li><Link to="/analyzer" className="hover:text-[#10b981] transition-colors">Analyzer</Link></li>
               <li><Link to="/project-info" className="hover:text-[#10b981] transition-colors">Project Info</Link></li>
-              <li><a className="hover:text-[#10b981] transition-colors" href="https://github.com/omnox-dev/ATS">Source</a></li>
             </ul>
           </div>
           <div>
@@ -56,20 +55,19 @@ const Footer = ({ onOpenPrivacy }) => {
             <h4 className="font-display font-black mb-6 text-[var(--text-main)] text-[10px] uppercase tracking-widest transition-colors duration-300">System</h4>
             <ul className="space-y-4 text-xs text-[var(--text-muted)] font-bold uppercase tracking-widest transition-colors duration-300">
               <li><button onClick={onOpenPrivacy} className="hover:text-[#10b981] transition-colors appearance-none">Privacy Policy</button></li>
-              <li><span className="hover:text-[#10b981] transition-colors">Open-Source</span></li>
+              <li><span className="hover:text-[#10b981] transition-colors">Privacy-First</span></li>
             </ul>
           </div>
         </div>
         <div className="pt-8 border-t border-[var(--border-subtle)] space-y-4">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] text-[var(--text-muted)] font-black uppercase tracking-widest transition-colors duration-300">
-            <p>© 2026 ATSMASTER. By Student for Students.</p>
+            <p>© 2026 ATSMASTER. Built for Job Seekers & Professionals.</p>
             <div className="flex gap-8 transition-colors duration-300">
-              <a className="hover:text-[var(--text-main)] transition-colors" href="https://github.com/omnox-dev">Developer Hub</a>
               <button onClick={onOpenPrivacy} className="hover:text-[var(--text-main)] transition-colors appearance-none uppercase">Privacy & Data</button>
             </div>
           </div>
           <div className="flex flex-col md:flex-row justify-between items-center text-[9px] text-[var(--text-muted)] opacity-60">
-            <p className="italic normal-case tracking-normal mb-2 md:mb-0">*Disclaimer: Structural Typesetting Fee ₹{config.serviceFee}. Peer pricing model.</p>
+            <p className="italic normal-case tracking-normal mb-2 md:mb-0">*Privacy-first ATS resume auditing and keyword optimization.</p>
             <span className="text-[#10b981] font-bold uppercase tracking-tighter">Gemini 2.5 Flash Engine Active</span>
           </div>
         </div>

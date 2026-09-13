@@ -65,11 +65,11 @@ const ProjectInfo = () => {
           </div>
           <h1 className="text-4xl md:text-6xl font-black text-[var(--text-main)] uppercase tracking-tighter leading-none">
             Built for <span className="text-[#10b981]">Precision.</span><br />
-            Optimized for <span className="text-[var(--text-muted)]">Students.</span>
+            Optimized for <span className="text-[var(--text-muted)] font-extrabold">Job Seekers.</span>
           </h1>
           <p className="text-[var(--text-muted)] text-base md:text-lg font-medium leading-relaxed">
-            ATSMASTER isn't just a tool; it's a technical experiment in human-AI collaboration. 
-            Designed to bridge the gap between student resumes and corporate algorithms.
+            ATSMASTER is a privacy-first resume analysis platform. 
+            Designed to bridge the gap between candidate resumes and corporate Applicant Tracking Systems (ATS).
           </p>
         </div>
 

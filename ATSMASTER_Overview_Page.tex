@@ -1,0 +1,90 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  urlcolor=blue,
+  pdftitle={ATSMASTER Project Overview},
+  pdfauthor={Omnox-dev}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{ATSMASTER Project Overview}
+\rhead{March 29, 2026}
+\cfoot{\thepage}
+
+\newcommand{\placeholderbox}[2]{%
+  \fbox{\parbox[c][#1][c]{0.9\linewidth}{\centering #2}}%
+}
+
+\begin{document}
+
+\section*{ATSMASTER: Project Overview (Teacher View)}
+\textbf{One-line summary:} ATSMASTER is a React-based ATS resume analyzer that compares a resume to a job description using Gemini AI and produces a structured report with scores, gaps, and suggested improvements.
+
+\vspace{0.5em}
+\textbf{Primary goal:} Help students understand ATS filtering logic and improve resume alignment using a clear, privacy-first workflow.
+
+\vspace{0.7em}
+\noindent
+\begin{minipage}[t]{0.62\linewidth}
+  \small
+  \begin{tabular}{@{}p{0.30\linewidth}p{0.66\linewidth}@{}}
+  \toprule
+  \textbf{Key Point} & \textbf{Details} \\
+  \midrule
+  Core value & ATS-style analysis with parseability score, keyword match, and actionable summary. \\
+  Outputs & On-screen report, PDF report, and TXT export of analysis or improved resume. \\
+  Privacy model & BYOK (Bring Your Own Key) optional; proxy mode available for secure key handling. \\
+  Deployment & Static frontend + serverless proxy (Vercel compatible). \\
+  Admin controls & Maintenance mode, pricing toggles, and service status in admin panel. \\
+  \bottomrule
+  \end{tabular}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.34\linewidth}
+  \small
+  \textbf{Tech stack}
+  \begin{itemize}[leftmargin=1.1em, itemsep=0.2em]
+    \item React 19 + Vite
+    \item Tailwind CSS + Framer Motion
+    \item Express proxy + Axios
+    \item Gemini API
+  \end{itemize}
+  \textbf{Why this matters}
+  \vspace{0.2em}
+  \par
+  ATS filters often reject strong candidates due to formatting and missing keywords. ATSMASTER makes the filtering logic visible so students can make precise, evidence-based improvements.
+\end{minipage}
+
+\vspace{0.9em}
+\section*{Student Journey and Workflow (Steps 1--7)}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{0.06\linewidth}p{0.36\linewidth}p{0.26\linewidth}p{0.26\linewidth}@{}}
+\toprule
+\textbf{Step} & \textbf{Action} & \textbf{Link Placeholder} & \textbf{Image Placeholder} \\
+\midrule
+1 & Resume before & \underline{\hspace{4.8cm}} & \placeholderbox{0.8cm}{Resume before image} \\
+2 & Job description (JD) & \underline{\hspace{4.8cm}} & \placeholderbox{0.8cm}{JD image} \\
+3 & Analyze using ATSMASTER engine & -- & \placeholderbox{0.8cm}{Engine UI image} \\
+4 & Get report (report page) & \underline{\hspace{4.8cm}} & \placeholderbox{0.8cm}{Report page image} \\
+5 & Extract TXT & \underline{\hspace{4.8cm}} & -- \\
+6 & Hire me request & -- & \placeholderbox{0.8cm}{Hire me UI image} \\
+7 & Get resume done & -- & \placeholderbox{0.8cm}{Final resume image} \\
+\bottomrule
+\end{tabular}
+
+\end{document}

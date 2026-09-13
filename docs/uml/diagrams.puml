@@ -1,0 +1,68 @@
+@startuml ATSMASTER_Component
+skinparam componentStyle rectangle
+skinparam shadowing false
+
+component "User Browser" as browser
+component "React SPA" as spa
+component "ATSAnalyzer" as analyzer
+component "AdminPanel" as admin
+component "LocalStorage" as storage
+component "Express Proxy" as proxy
+component "Config API" as configApi
+component "Auth API" as authApi
+component "Submit API" as submitApi
+database "api/config.json" as config
+database "submissions/" as submissions
+cloud "Gemini API" as gemini
+
+browser --> spa
+spa --> analyzer
+spa --> admin
+analyzer --> storage : save key (opt-in)
+
+analyzer --> gemini : BYOK mode
+analyzer --> proxy : proxy mode
+
+admin --> authApi
+admin --> configApi
+
+proxy --> gemini
+configApi --> config
+submitApi --> submissions
+@enduml
+
+@startuml ATSMASTER_Deployment
+skinparam shadowing false
+
+node "User Device" as user
+node "Vercel Static Hosting\n(dist)" as static
+node "Vercel Serverless Function\napi/index.js" as serverless
+cloud "Gemini API" as gemini
+artifact "api/config.json" as config
+
+user --> static : HTTPS
+static --> serverless : /api/*
+serverless --> gemini : HTTPS
+serverless --> config : read/write (best effort)
+@enduml
+
+@startuml ATSMASTER_AnalysisFlow
+skinparam shadowing false
+
+actor User
+participant "ATSAnalyzer" as analyzer
+participant "Express Proxy" as proxy
+participant "Gemini API" as gemini
+
+User -> analyzer : Paste JD + Resume\nClick Analyze
+alt Proxy mode
+  analyzer -> proxy : POST /api/generate\nprompt + schema
+  proxy -> gemini : generateContent
+  gemini --> proxy : JSON
+  proxy --> analyzer : JSON
+else BYOK mode
+  analyzer -> gemini : generateContent\n(API key)
+  gemini --> analyzer : JSON
+end
+analyzer -> User : Render report + exports
+@enduml

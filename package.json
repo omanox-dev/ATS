@@ -4,7 +4,6 @@
   "type": "module",
   "description": "Simple proxy to keep Gemini API key server-side for local ATS analyzer",
   "author": "Omnox-dev",
-  "homepage": "https://github.com/omnox-dev/ATS",
   "main": "api/index.js",
   "scripts": {
     "dev": "vite",

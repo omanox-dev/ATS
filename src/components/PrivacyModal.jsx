@@ -80,8 +80,8 @@ const PrivacyModal = ({ isOpen, onClose }) => {
             <div className="p-6 bg-[#0f172a] rounded-2xl border border-[var(--border-subtle)] space-y-3">
                <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-[#10b981]">Developer Note</h4>
                <p className="text-[11px] text-[var(--text-muted)] leading-relaxed font-mono">
-                  I built this tool to solve the same problem I have as a student. I have zero interest in selling data. 
-                  Efficiency is the only goal here. If you have concerns, audit the network tab in your browser.
+                  This tool was built to provide a free, secure, and private resume optimization experience. 
+                  All processing remains on your device or secure proxy with zero data selling.
                </p>
             </div>
           </div>

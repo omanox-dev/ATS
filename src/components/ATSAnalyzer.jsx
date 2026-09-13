@@ -31,7 +31,7 @@ import {
   UserCheck,
   Clock
 } from 'lucide-react';
-import HireMeModal from './HireMeModal';
+
 
 const SYSTEM_PROMPT = `
 You are a strict, world-class Applicant Tracking System (ATS) simulator. Your sole purpose is to analyze a candidate's RESUME against a provided JOB DESCRIPTION.
@@ -258,21 +258,10 @@ const AnalysisReport = ({ results, improvedResume, onDownloadPdf, onDownloadTxt,
                   <Info className="w-3.5 h-3.5" /> Why is this free?
                 </h4>
                 <p className="text-xs text-[var(--text-muted)] leading-relaxed group-hover:text-[var(--text-main)] transition-colors">
-                  As students, we understand the frustration of "Subscription Denied". 
+                  We understand the frustration of paywalled tools and "Subscription Denied" traps. 
                   We believe high-end AI shouldn't just be for the elite. 
-                  This runs on <span className="text-[#10b981] font-bold">Gemini 2.5 Flash</span>. If it helps you get that interview, that’s our fee.
+                  This runs on <span className="text-[#10b981] font-bold">Gemini 2.5 Flash</span>. If it helps you land that interview, that’s our fee.
                 </p>
-
-                {config?.isOccupied && (
-                   <div className="mt-6 pt-6 border-t border-emerald-500/10">
-                      <p className="text-[10px] font-black text-amber-500 uppercase tracking-[0.2em] mb-2 flex items-center gap-2">
-                        <Clock className="w-3 h-3" /> Waitlist Solution
-                      </p>
-                      <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">
-                        I am currently handling high volume. Use the button above to join the waitlist. I'll prioritize your report once a slot opens (Average wait: 24h).
-                      </p>
-                   </div>
-                )}
               </div>
             </div>
           </div>
@@ -344,7 +333,6 @@ const ATSAnalyzer = () => {
     const [isGeneratingImprovement, setIsGeneratingImprovement] = useState(false);
     const [isGeneratingPdf, setIsGeneratingPdf] = useState(false);
     const [showDemoModal, setShowDemoModal] = useState(false);
-    const [isHireModalOpen, setIsHireModalOpen] = useState(false);
     const [appConfig, setAppConfig] = useState({ 
         maintenanceMode: false, 
         hiringEnabled: true, 
@@ -430,7 +418,7 @@ const ATSAnalyzer = () => {
         };
 
         const proxyPayload = { ...aiPayload, key: apiKey };
-        let apiUrl = useProxy ? '/api/generate' : `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent?key=${apiKey}`;
+        let apiUrl = useProxy ? '/api/generate' : `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
 
         try {
             const response = await axios.post(apiUrl, useProxy ? proxyPayload : aiPayload);
@@ -451,7 +439,7 @@ const ATSAnalyzer = () => {
             // Auto-fallback on quota error if using proxy and have local key
             if (useProxy && apiKey && (status === 429 || errMsg.toLowerCase().includes('quota'))) {
                 try {
-                    const fallbackUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent?key=${apiKey}`;
+                    const fallbackUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
                     const response = await axios.post(fallbackUrl, aiPayload);
                     const text = response.data.candidates?.[0]?.content?.parts?.[0]?.text;
                     if (text) {
@@ -509,7 +497,7 @@ const ATSAnalyzer = () => {
         };
 
         const proxyPayload = { ...aiPayload, key: apiKey };
-        const apiUrl = useProxy ? '/api/generate' : `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent?key=${apiKey}`;
+        const apiUrl = useProxy ? '/api/generate' : `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
 
         try {
             const response = await axios.post(apiUrl, useProxy ? proxyPayload : aiPayload);
@@ -523,7 +511,7 @@ const ATSAnalyzer = () => {
             // Auto-fallback on quota error
             if (useProxy && apiKey && (status === 429 || errMsg.toLowerCase().includes('quota'))) {
                 try {
-                    const fallbackUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent?key=${apiKey}`;
+                    const fallbackUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
                     const response = await axios.post(fallbackUrl, aiPayload);
                     const text = response.data.candidates?.[0]?.content?.parts?.[0]?.text;
                     if (text) {
@@ -738,7 +726,6 @@ const ATSAnalyzer = () => {
                         onOptimize={generateImprovement}
                         isOptimizing={isGeneratingImprovement}
                         onClose={() => setShowResultsOverlay(false)}
-                        onVerify={() => setIsHireModalOpen(true)}
                         config={appConfig}
                     />
                 )}
@@ -782,7 +769,7 @@ const ATSAnalyzer = () => {
                                 </h1>
                                 <div className="flex items-center justify-center gap-3">
                                     <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[#10b981] text-[10px] font-bold uppercase tracking-[0.2em] transition-colors duration-300">
-                                        Student Project v1.4
+                                        ATS Analyzer v1.4
                                     </div>
                                 </div>
                                 {/* Privacy Alert */}
@@ -964,15 +951,12 @@ const ATSAnalyzer = () => {
             {/* Footer */}
             <footer className="mt-32 text-center pb-20">
                 <p className="text-[var(--text-muted)] text-[10px] font-bold uppercase tracking-[0.4em] mb-8 transition-colors duration-300">
-                    Open Source  Student Resource Center 
+                    Open Source Career Resource Center 
                 </p>
                 <div className="flex justify-center gap-12 transition-colors duration-300">
                     <button onClick={() => setShowDemoModal(true)} className="text-[var(--text-muted)] hover:text-[#10b981] text-[10px] font-bold uppercase tracking-[0.2em] transition-all flex items-center gap-2 group">
                         <LayoutTemplate className="w-4 h-4 opacity-50 group-hover:opacity-100" /> Gallery
                     </button>
-                    <a href="https://github.com/omnox-dev/ATS" target="_blank" className="text-[var(--text-muted)] hover:text-[#10b981] text-[10px] font-bold uppercase tracking-[0.2em] transition-all flex items-center gap-2 group">
-                        Source <ExternalLink className="w-4 h-4 opacity-50 group-hover:opacity-100" />
-                    </a>
                 </div>
             </footer>
 
@@ -1009,13 +993,7 @@ const ATSAnalyzer = () => {
                 )}
             </AnimatePresence>
 
-            <HireMeModal 
-                isOpen={isHireModalOpen} 
-                onClose={() => setIsHireModalOpen(false)} 
-                isOccupied={appConfig.isOccupied} 
-                serviceFee={appConfig.serviceFee}
-                updateFee={appConfig.updateFee}
-            />
+
         </motion.div>
     );
 };

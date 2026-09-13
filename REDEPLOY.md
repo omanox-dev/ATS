@@ -3,7 +3,7 @@
 This file was added on 2026-02-20 to trigger a fresh redeploy on Vercel.
 
 ## Summary of Recent Fixes
-- **AI Model Upgrade**: Migration to `gemini-2.5-flash-lite` for improved performance and reliability.
+- **AI Model Upgrade**: Migration to `gemini-2.5-flash` for improved performance and reliability.
 - **Client-Side PDF Rendering**: Fixed 404 error on `/api/render-pdf` by switching to client-side DOM snapshots.
 - **Dependency Sync**: Full rebuild of `dist` assets to ensure frontend/backend synchronization.
 

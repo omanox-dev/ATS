@@ -1,0 +1,91 @@
+digraph ATSMASTER_Component {
+  rankdir=LR;
+  node [shape=box, style=rounded, fontsize=10];
+
+  subgraph cluster_frontend {
+    label="Frontend (React SPA)";
+    style=rounded;
+    color=gray70;
+    Browser [label="User Browser"];
+    ATSAnalyzer [label="ATSAnalyzer\n(analysis + exports)"];
+    AdminPanel [label="AdminPanel\n(config control)"];
+    LocalStorage [label="LocalStorage\n(API key opt-in)"];
+  }
+
+  subgraph cluster_backend {
+    label="Backend (Express Proxy)";
+    style=rounded;
+    color=gray70;
+    Proxy [label="/api/generate\nGemini proxy"];
+    ConfigAPI [label="/api/config + /api/config/update"];
+    AuthAPI [label="/api/auth"];
+    SubmitAPI [label="/api/submit-optimization"];
+    ConfigFile [label="api/config.json"];
+    Submissions [label="submissions/"];
+  }
+
+  subgraph cluster_external {
+    label="External Services";
+    style=rounded;
+    color=gray70;
+    Gemini [label="Gemini API"];
+  }
+
+  Browser -> ATSAnalyzer [label="paste JD/resume"];
+  Browser -> AdminPanel [label="admin login"];
+  ATSAnalyzer -> LocalStorage [label="save key (optional)"];
+
+  ATSAnalyzer -> Proxy [label="proxy mode"];
+  ATSAnalyzer -> Gemini [label="BYOK mode"];
+
+  AdminPanel -> AuthAPI;
+  AdminPanel -> ConfigAPI;
+
+  Proxy -> Gemini;
+  ConfigAPI -> ConfigFile;
+  SubmitAPI -> Submissions;
+}
+
+digraph ATSMASTER_Deployment {
+  rankdir=LR;
+  node [shape=box, style=rounded, fontsize=10];
+
+  User [label="User Device\n(Browser)"];
+
+  subgraph cluster_vercel {
+    label="Vercel";
+    style=rounded;
+    color=gray70;
+    Static [label="Static Hosting\n(dist)"];
+    Serverless [label="Serverless Function\napi/index.js"];
+  }
+
+  Gemini [label="Gemini API"];
+  ConfigFile [label="api/config.json\n(best-effort write)"];
+
+  User -> Static [label="HTTPS"];
+  Static -> Serverless [label="/api/*"];
+  Serverless -> Gemini [label="HTTPS"];
+  Serverless -> ConfigFile [label="read/write"];
+}
+
+digraph ATSMASTER_AnalysisFlow {
+  rankdir=LR;
+  node [shape=box, style=rounded, fontsize=10];
+
+  Inputs [label="Inputs\n(JD + Resume)"];
+  Analyzer [label="ATSAnalyzer\n(prompt + schema)"];
+  Proxy [label="/api/generate\n(proxy mode)"];
+  Gemini [label="Gemini API"];
+  Result [label="JSON Analysis\n(score/strengths/weaknesses)"];
+  UI [label="Analysis UI\nrender"];
+  Exports [label="PDF/TXT Export\n(client-side)"];
+
+  Inputs -> Analyzer;
+  Analyzer -> Proxy [label="proxy mode"];
+  Analyzer -> Gemini [label="BYOK mode"];
+  Proxy -> Gemini;
+  Gemini -> Result;
+  Result -> UI;
+  UI -> Exports;
+}

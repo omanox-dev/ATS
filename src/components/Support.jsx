@@ -31,7 +31,7 @@ const Support = () => {
     {
       id: 3,
       q: '"I found a bug in the analyzer."',
-      a: "I'm a 3rd-year engineering student, not a corporation. Ping me on GitHub. If it's a critical error, I'll fix your resume for free."
+      a: "This is a privacy-first tool. If you find a critical error or issue, please reach out via support."
     }
   ];
 
@@ -44,7 +44,7 @@ const Support = () => {
           <div className="space-y-4">
             <h1 className="text-3xl sm:text-5xl font-black text-[var(--text-main)] uppercase tracking-tighter">Debugging & <span className="text-[#10b981]">Support</span></h1>
             <p className="text-[var(--text-muted)] font-medium text-base sm:text-lg leading-relaxed max-w-xl">
-              Handles the technical debt so you don't have to. Real human responses, but please be patient—I have lectures.
+              Handles the technical formatting so you don't have to. Open source & privacy-first.
             </p>
           </div>
 
@@ -52,12 +52,12 @@ const Support = () => {
             <div className={`p-4 sm:p-5 rounded-2xl border ${config.occupiedMode ? 'bg-amber-500/10 border-amber-500/20 text-amber-500' : 'bg-emerald-500/10 border-emerald-500/20 text-[#10b981]'} transition-colors duration-500`}>
               <div className="flex items-center gap-2 mb-2 sm:mb-1">
                 <div className={`w-2 h-2 rounded-full ${config.occupiedMode ? 'bg-amber-500' : 'bg-[#10b981]'} animate-pulse`} />
-                <span className="text-[10px] font-black uppercase tracking-widest leading-none">Developer Status</span>
+                <span className="text-[10px] font-black uppercase tracking-widest leading-none">System Status</span>
               </div>
               <div className="flex items-center gap-3">
-                 <GraduationCap className="w-5 h-5 flex-shrink-0" />
+                 <CheckCircle2 className="w-5 h-5 flex-shrink-0" />
                  <span className="text-sm font-bold uppercase tracking-tight">
-                    {config.occupiedMode ? 'Om is Studying — Delayed' : 'Online — Fast Response'}
+                    {config.occupiedMode ? 'System Busy — High Load' : 'Online — Normal Operational State'}
                  </span>
               </div>
             </div>

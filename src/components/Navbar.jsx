@@ -24,7 +24,7 @@ const Navbar = ({ theme, onToggleTheme }) => {
       }
     };
     checkHiring();
-  }, [location.pathname]); // Re-check on navigation
+  }, []);
 
   const navLinks = [
     { name: 'Home', path: '/' },
@@ -54,7 +54,7 @@ const Navbar = ({ theme, onToggleTheme }) => {
             <span className="font-display text-xl font-black tracking-tight text-[var(--text-main)] uppercase flex items-center">
               ATS<span className="text-[#10b981]">MASTER</span> 
               <span className="text-[10px] bg-[var(--bg-card)] px-2 py-0.5 rounded border border-[var(--border-subtle)] ml-2 font-mono text-[var(--text-muted)] normal-case hidden sm:block">
-                STUDENT
+                PRO
               </span>
             </span>
           </Link>
@@ -91,20 +91,6 @@ const Navbar = ({ theme, onToggleTheme }) => {
             >
               Analyze Resume
             </Link>
-            {hiringEnabled && (
-              <button 
-                onClick={() => {
-                  const msg = isOccupied 
-                    ? `Hi Omnox! I'd like to join the waitlist for your Structural LaTeX Typesetting service (₹${serviceFee}).` 
-                    : `Hi Omnox! I'm interested in the ₹${serviceFee} Professional LaTeX Typesetting service. Can you help me?`;
-                  window.open(`https://wa.me/919022826027?text=${encodeURIComponent(msg)}`, '_blank');
-                }}
-                className={`flex items-center gap-2 ${isOccupied ? 'bg-amber-600 hover:bg-amber-500' : 'bg-purple-600 hover:bg-purple-500'} text-white px-6 py-2.5 rounded-xl font-bold text-sm transition-all shadow-lg animate-pulse hover:animate-none`}
-              >
-                {isOccupied ? <Clock className="w-4 h-4" /> : <Zap className="w-4 h-4 fill-current" />}
-                {isOccupied ? 'Join Waitlist' : 'Hire Me'}
-              </button>
-            )}
           </div>
 
           {/* Mobile Menu Button & Toggle */}
@@ -150,21 +136,6 @@ const Navbar = ({ theme, onToggleTheme }) => {
             >
               Analyze Resume
             </Link>
-            {hiringEnabled && (
-                <button
-                  onClick={() => {
-                    const msg = isOccupied 
-                      ? `Hi Omnox! I'd like to join the waitlist for your Structural LaTeX Typesetting service (₹${serviceFee}).` 
-                      : `Hi Omnox! I'm interested in the ₹${serviceFee} Professional LaTeX Typesetting service. Can you help me?`;
-                    window.open(`https://wa.me/919022826027?text=${encodeURIComponent(msg)}`, '_blank');
-                    setIsOpen(false);
-                  }}
-                  className={`flex items-center justify-center gap-2 w-full text-center ${isOccupied ? 'bg-amber-600' : 'bg-purple-600'} text-white px-4 py-3 rounded-md font-bold`}
-                >
-                  {isOccupied ? <Clock className="w-4 h-4" /> : <Zap className="w-4 h-4 fill-current" />}
-                  {isOccupied ? 'Join Waitlist' : 'Professional Hire'}
-                </button>
-            )}
           </div>
         </div>
       )}

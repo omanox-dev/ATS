@@ -32,24 +32,24 @@ const LandingPage = () => {
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
             <div className="space-y-6 lg:space-y-8">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[#10b981] text-[10px] font-bold uppercase tracking-[0.2em]">
-                Simple Student Resume Helper
+                Professional ATS Resume Analyzer
               </div>
               <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1] text-[var(--text-main)]">
                 Understand your resume structure with <span className="text-[#10b981]">ATSMASTER.</span>
               </h1>
               <p className="text-[var(--text-muted)] text-base md:text-lg lg:text-xl max-w-xl leading-relaxed">
-                A student-built tool to help you identify missing keywords and formatting issues. We provide structural improvement and professional LaTeX typesetting.
+                A privacy-first tool to help job seekers identify missing keywords and formatting issues. We provide structural resume analysis and intelligent keyword optimization.
               </p>
               <div className="flex flex-col sm:flex-row items-center gap-4 pt-4">
                 <Link to="/analyzer" className="w-full sm:w-auto bg-[#10b981] text-white hover:bg-emerald-400 px-10 py-4 rounded-xl font-bold text-lg transition-all shadow-xl text-center">
                   Start Your Check
                 </Link>
-                <a href="https://github.com/omnox-dev/ATS" target="_blank" className="w-full sm:w-auto border border-[var(--border-subtle)] text-[var(--text-main)] hover:bg-[var(--bg-card)] px-10 py-4 rounded-xl font-bold text-lg transition-all text-center">
-                  View on GitHub
-                </a>
+                <Link to="/project-info" className="w-full sm:w-auto border border-[var(--border-subtle)] text-[var(--text-main)] hover:bg-[var(--bg-card)] px-10 py-4 rounded-xl font-bold text-lg transition-all text-center">
+                  Learn More
+                </Link>
               </div>
               <p className="text-xs text-[var(--text-muted)] italic">
-                *Disclosure: This is a helper tool for students. A "high match" does not guarantee a job or interview.
+                *Disclosure: This is an analytical tool for job seekers. A high match score optimizes your resume structure but does not guarantee employment.
               </p>
             </div>
             
@@ -101,8 +101,8 @@ const LandingPage = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
             <div className="max-w-2xl">
-              <h2 className="font-display text-3xl font-bold mb-4 text-[var(--text-main)]">Student-First Philosophy</h2>
-              <p className="text-[var(--text-muted)]">We believe in transparent tools that help you learn how the industry works, without the corporate jargon.</p>
+              <h2 className="font-display text-3xl font-bold mb-4 text-[var(--text-main)]">Privacy & Career Philosophy</h2>
+              <p className="text-[var(--text-muted)]">We believe in transparent, privacy-first tools that empower job seekers without paywalls or subscriptions.</p>
             </div>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-1 ring-1 ring-[var(--border-subtle)] rounded-lg overflow-hidden">
@@ -119,7 +119,7 @@ const LandingPage = () => {
             <div className="p-8 bg-[var(--bg-card)] hover:opacity-90 transition-all border-r border-[var(--border-subtle)] last:border-0">
               <Shield className="w-8 h-8 text-[#10b981] mb-6" />
               <h3 className="text-lg font-bold mb-3 text-[var(--text-main)]">Data Honesty</h3>
-              <p className="text-[var(--text-muted)] text-sm leading-relaxed">No data collection. No selling your info. Just a clean, open-source tool for peer-to-peer career help.</p>
+              <p className="text-[var(--text-muted)] text-sm leading-relaxed">No data collection. No selling your info. Just a clean, open-source tool for career optimization.</p>
             </div>
           </div>
         </div>
@@ -134,25 +134,25 @@ const LandingPage = () => {
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-emerald-500/10 border border-emerald-500/20 text-[#10b981] text-[10px] font-black uppercase tracking-widest mb-6 w-fit">
                     Neural Ready
                 </div>
-                <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold mb-6 text-white leading-tight uppercase tracking-tighter">Ready to <span className="text-[#10b981]">Upgrade</span> your career?</h2>
-                <p className="text-slate-400 mb-10 text-base sm:text-lg font-medium">Use the analyzer for free or hire a student expert for professional LaTeX typesetting starting at <span className="text-white font-bold">₹{config.serviceFee}</span>.</p>
+                <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold mb-6 text-[#fff] leading-tight uppercase tracking-tighter">Ready to <span className="text-[#10b981]">Upgrade</span> your career?</h2>
+                <p className="text-slate-400 mb-10 text-base sm:text-lg font-medium">Use our free AI analyzer to audit formatting, score keyword matching, and optimize your resume for Applicant Tracking Systems.</p>
                 <div className="flex flex-col sm:flex-row gap-4">
                   <Link to="/analyzer" className="bg-[#10b981] text-[#0f172a] px-8 py-4 rounded-xl font-bold hover:bg-emerald-400 transition-all text-center uppercase tracking-widest text-xs">
                     Go to Analyzer
                   </Link>
-                  <button onClick={() => window.open('https://github.com/omnox-dev/ATS')} className="text-white px-8 py-4 rounded-xl font-bold border border-slate-600 hover:border-slate-400 transition-colors text-center uppercase tracking-widest text-xs">
-                    Open Source 
-                  </button>
+                  <Link to="/project-info" className="text-white px-8 py-4 rounded-xl font-bold border border-slate-600 hover:border-slate-400 transition-colors text-center uppercase tracking-widest text-xs">
+                    Learn More
+                  </Link>
                 </div>
               </div>
               <div className="bg-slate-800/50 border-t lg:border-t-0 lg:border-l border-slate-700 p-8 sm:p-12 lg:p-16 flex items-center justify-center relative overflow-hidden">
                 <div className="absolute inset-0 opacity-10 pointer-events-none bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-[#10b981] via-transparent to-transparent"></div>
                 <div className="grid grid-cols-2 gap-6 sm:gap-8 w-full relative z-10">
                   {[
-                    { val: `₹${config.serviceFee}`, label: "Min. Rate" },
+                    { val: "100%", label: "Free & Open" },
                     { val: "2.5", label: "Flash Engine" },
                     { val: "100%", label: "Privacy Focus" },
-                    { val: "Peer", label: "Community" }
+                    { val: "Open", label: "Source" }
                   ].map((stat, i) => (
                     <div key={i}>
                       <div className="text-2xl sm:text-3xl font-display font-bold text-white mb-1 tracking-tight">{stat.val}</div>

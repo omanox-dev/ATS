@@ -1,0 +1,289 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  urlcolor=blue,
+  pdftitle={ATSMASTER Internal Engineering Report},
+  pdfauthor={Omnox-dev}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{ATSMASTER Internal Engineering Report}
+\rhead{March 29, 2026}
+\cfoot{\thepage}
+
+\newcommand{\placeholderfig}[2]{%
+  \begin{figure}[ht]
+    \centering
+    \fbox{\parbox[c][#1][c]{0.9\linewidth}{\centering #2}}
+    \caption{#2}
+  \end{figure}
+}
+
+\newcommand{\code}[1]{\texttt{#1}}
+
+\begin{document}
+
+\begin{titlepage}
+  \centering
+  {\LARGE\bfseries ATSMASTER Internal Engineering Report\par}
+  \vspace{0.5cm}
+  {\large AI-Powered ATS Resume Analyzer\par}
+  \vspace{1.5cm}
+  {\large Project Owner: Omnox-dev\par}
+  \vspace{0.25cm}
+  {\large Prepared By: \underline{\hspace{6cm}}\par}
+  \vspace{0.25cm}
+  {\large Version: 1.0\par}
+  \vspace{0.25cm}
+  {\large Date: March 29, 2026\par}
+  \vfill
+  \begin{minipage}{0.9\textwidth}
+    \small
+    \textbf{Document Purpose:} Provide an internal engineering overview of ATSMASTER, including architecture, feature set, data flow, security posture, and future scope. UML diagrams are referenced as placeholders in this report and provided as source files (Graphviz and PlantUML) for independent rendering. This report is designed for direct compilation with Tectonic (\code{tectonic ATSMASTER\_Technical\_Report.tex}).
+  \end{minipage}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+\section{Executive Summary}
+ATSMASTER is a React-based, AI-assisted resume analyzer that compares a resume against a job description using Gemini AI and returns a structured ATS-style report. The system provides parseability checks, keyword alignment, and actionable feedback, with optional resume optimization and PDF/TXT export workflows. This document focuses on the internal architecture, execution flow, and operational constraints relevant to engineering and maintenance.
+
+\section{Project Context and Goals}
+\subsection{Problem Statement}
+Many applicants are rejected by ATS filters due to formatting issues, missing keywords, or unclear experience summaries. ATSMASTER targets this gap by simulating ATS analysis and recommending changes that are structurally compatible with ATS parsing systems.
+
+\subsection{Objectives}
+\begin{itemize}[leftmargin=*]
+  \item Provide ATS-style analysis with clear scores and strengths/weaknesses.
+  \item Offer privacy-first usage with optional BYOK (Bring Your Own Key).
+  \item Allow users to export reports and improved content quickly.
+  \item Maintain a light infrastructure footprint suitable for static hosting with a minimal proxy.
+\end{itemize}
+
+\section{Scope}
+\subsection{In Scope}
+\begin{itemize}[leftmargin=*]
+  \item Resume and job description analysis using Gemini AI.
+  \item Client-side rendering of PDF reports.
+  \item Optional optimization suggestions for resume content.
+  \item Admin configuration for maintenance mode, pricing, and service status.
+\end{itemize}
+
+\subsection{Out of Scope}
+\begin{itemize}[leftmargin=*]
+  \item Full authentication and user accounts.
+  \item Long-term storage of resumes on the server.
+  \item Real-time collaborative editing (planned for future scope).
+\end{itemize}
+
+\section{System Overview}
+ATSMASTER consists of a React frontend hosted as a static web application and an Express-based backend used as a secure proxy for Gemini API calls, plus configuration endpoints for remote control. The system can operate in BYOK mode (direct Gemini calls) or proxy mode (server mediated). The frontend controls the analysis workflow, PDF export, and optional resume optimization.
+
+\placeholderfig{6cm}{UML Component Diagram - System Architecture (placeholder)}
+
+\section{Architecture}
+\subsection{Frontend (React + Vite)}
+\begin{itemize}[leftmargin=*]
+  \item SPA built with React 19 and React Router.
+  \item Routes: \code{/}, \code{/analyzer}, \code{/admin}, \code{/manifesto}, \code{/support}, \code{/project-info}.
+  \item UI powered by Tailwind CSS and Framer Motion for transitions.
+  \item Core analysis logic in \code{src/components/ATSAnalyzer.jsx}.
+\end{itemize}
+
+\subsection{Backend (Express Proxy)}
+\begin{itemize}[leftmargin=*]
+  \item \code{/api/generate}: Proxies Gemini API requests to avoid client-side key exposure.
+  \item \code{/api/config}: Returns app configuration (maintenance, pricing, status).
+  \item \code{/api/config/update}: Updates config with admin password protection.
+  \item \code{/api/auth}: Simple password authentication for admin panel.
+  \item \code{/api/submit-optimization}: Stores optimization requests locally when possible.
+  \item \code{/api/health}: Health check endpoint.
+\end{itemize}
+
+\subsection{Configuration and Admin Control}
+Configuration is stored in \code{api/config.json} and cached in memory for read-only environments (e.g., Vercel). Admin control is provided by \code{src/components/AdminPanel.jsx} with password-protected access.
+
+\subsection{Deployment}
+\begin{itemize}[leftmargin=*]
+  \item Vite builds static assets into \code{dist/}.
+  \item Vercel rewrites route \code{/api/*} to \code{api/index.js} and all other paths to \code{index.html}.
+  \item Local development uses Vite proxy to \code{http://localhost:3000}.
+\end{itemize}
+
+\placeholderfig{6cm}{UML Deployment Diagram (placeholder)}
+
+\section{UML Diagram Sources}
+UML source files for rendering are stored separately:
+\begin{itemize}[leftmargin=*]
+  \item \code{docs/uml/diagrams.dot} (Graphviz DOT)
+  \item \code{docs/uml/diagrams.puml} (PlantUML)
+\end{itemize}
+
+\section{Core Features}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{ATS Analysis}: Parseability checks, keyword matching, metric detection, and overall scoring.
+  \item \textbf{Resume Optimization}: Generates improved resume text based on identified gaps.
+  \item \textbf{PDF Export}: Client-side DOM snapshot to generate a styled PDF report.
+  \item \textbf{TXT Export}: Exports either analysis JSON or optimized resume text.
+  \item \textbf{BYOK and Proxy Modes}: Users can use their own Gemini API key or route via proxy.
+  \item \textbf{Admin Controls}: Maintenance mode, pricing toggles, and service availability flags.
+\end{itemize}
+
+\section{AI Analysis Workflow}
+\subsection{Inputs}
+\begin{itemize}[leftmargin=*]
+  \item Job description text (manual paste or .txt upload).
+  \item Resume text (manual paste or .txt upload).
+  \item Optional API key for direct Gemini usage.
+\end{itemize}
+
+\subsection{Processing Logic}
+The system prompt enforces a JSON-only response with these required fields:
+\begin{itemize}[leftmargin=*]
+  \item \code{overallScore}
+  \item \code{parseabilityScore}
+  \item \code{summary}
+  \item \code{strengths}
+  \item \code{weaknesses}
+\end{itemize}
+
+\subsection{Outputs}
+\begin{itemize}[leftmargin=*]
+  \item ATS analysis report rendered in the UI.
+  \item Optional improved resume text generated by Gemini.
+  \item Downloadable PDF or TXT output.
+\end{itemize}
+
+\placeholderfig{6cm}{UML Sequence Diagram - Analysis Flow (placeholder)}
+
+\section{Security and Privacy}
+\begin{itemize}[leftmargin=*]
+  \item API keys are stored only in localStorage when user opts in.
+  \item Proxy mode prevents exposing the server key in client code.
+  \item No persistent server-side resume storage by default; submissions are stored only if filesystem access exists.
+  \item Maintenance mode and admin controls are password-protected.
+\end{itemize}
+
+\section{Configuration Data Model}
+\begin{longtable}{@{}p{0.3\linewidth}p{0.6\linewidth}@{}}
+\toprule
+\textbf{Field} & \textbf{Description} \\
+\midrule
+\code{maintenanceMode} & Enables or disables maintenance overlay. \\
+\code{serviceFee} & Base fee displayed in the UI. \\
+\code{updateFee} & Update fee displayed in the UI. \\
+\code{hiringEnabled} & Toggles hiring availability in the UI. \\
+\code{occupiedMode} & Indicates developer busy status. \\
+\code{alertMessage} & Custom maintenance or alert message. \\
+\code{announcement} & Reserved announcement field (not yet surfaced). \\
+\bottomrule
+\end{longtable}
+
+\section{API Endpoints}
+\begin{longtable}{@{}p{0.3\linewidth}p{0.6\linewidth}@{}}
+\toprule
+\textbf{Endpoint} & \textbf{Purpose} \\
+\midrule
+\code{POST /api/generate} & Gemini proxy for analysis and optimization. \\
+\code{GET /api/config} & Fetch runtime configuration. \\
+\code{POST /api/config/update} & Update configuration (admin protected). \\
+\code{POST /api/auth} & Admin authentication. \\
+\code{POST /api/submit-optimization} & Submit optimization requests (local file write). \\
+\code{GET /api/health} & Basic health check. \\
+\bottomrule
+\end{longtable}
+
+\section{Build and Run}
+\subsection{Prerequisites}
+\begin{itemize}[leftmargin=*]
+  \item Node.js 20 or higher.
+  \item Gemini API key (optional if using proxy only).
+\end{itemize}
+
+\subsection{Local Development}
+\begin{itemize}[leftmargin=*]
+  \item Install dependencies: \code{npm install}
+  \item Start frontend: \code{npm run dev}
+  \item Start backend: \code{node api/index.js}
+\end{itemize}
+
+\subsection{Production Build}
+\begin{itemize}[leftmargin=*]
+  \item Build assets: \code{npm run build}
+  \item Preview build: \code{npm run preview}
+\end{itemize}
+
+\subsection{Report Compilation}
+This report is compatible with Tectonic. Compile with:
+\begin{itemize}[leftmargin=*]
+  \item \code{tectonic ATSMASTER\_Technical\_Report.tex}
+\end{itemize}
+
+\section{Risks and Limitations}
+\begin{itemize}[leftmargin=*]
+  \item LLM outputs vary; scores are indicative, not deterministic.
+  \item BYOK requires users to manage their own API quotas.
+  \item Client-side PDF generation depends on browser support and DOM rendering stability.
+  \item No server-side persistence in read-only environments.
+\end{itemize}
+
+\section{Future Scope}
+\subsection{Tectonic Resume Pipeline}
+Introduce a dedicated LaTeX-based resume generation path that outputs both \code{.tex} source and PDF via Tectonic. This will align with the project's open-architecture philosophy and allow deterministic typesetting.
+
+\subsection{Edit Room (Dedicated Backend)}
+Add an ``Edit Room'' feature where users can directly edit their resume with version control and safe storage. This module will use a dedicated backend server for:
+\begin{itemize}[leftmargin=*]
+  \item authenticated user sessions,
+  \item persistent resume storage,
+  \item collaborative or iterative editing workflows,
+  \item on-demand Tectonic compilation.
+\end{itemize}
+All other parts of the system (analyzer, static pages, proxy) will continue to run as-is without migration.
+
+\subsection{Additional Enhancements}
+\begin{itemize}[leftmargin=*]
+  \item Structured resume parsing from PDF and DOCX.
+  \item Role-specific scoring templates (engineering, design, product, etc.).
+  \item Optional analytics dashboard for anonymized performance metrics.
+\end{itemize}
+
+\section{Appendix A: Repository Structure}
+\begin{verbatim}
+api/                  Express proxy and config
+public/               Static assets
+src/                  React frontend
+  components/         UI and feature modules
+submissions/          Optimization request storage (local)
+\end{verbatim}
+
+\section{Appendix B: Key Dependencies}
+\begin{itemize}[leftmargin=*]
+  \item React 19, React Router 7
+  \item Vite 7
+  \item Tailwind CSS 4
+  \item Framer Motion 12
+  \item Express 4, Axios 1
+  \item html2pdf.js, html2canvas
+\end{itemize}
+
+\placeholderfig{6cm}{UI screenshots placeholder}
+
+\end{document}
