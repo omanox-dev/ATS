@@ -26,7 +26,8 @@ app.post('/api/generate', async (req, res) => {
     return res.status(500).json({ error: 'Server missing GEMINI_API_KEY environment variable and no user key provided' });
   }
 
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+  const modelName = process.env.GEMINI_MODEL || 'gemini-3-flash-preview';
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(apiKey)}`;
 
   try {
     const response = await axios.post(url, geminiPayload, {
